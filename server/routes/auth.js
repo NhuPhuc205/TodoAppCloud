@@ -7,7 +7,7 @@ const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || "dev_secret_change_in_production";
 
 function signToken(userId) {
-  return jwt.sign({ userId: String(userId) }, JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign({ userId: String(userId) }, JWT_SECRET, { expiresIn: "1d" });
 }
 
 function ensureDatabaseReady(res) {
