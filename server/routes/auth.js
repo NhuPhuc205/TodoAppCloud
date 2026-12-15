@@ -32,6 +32,10 @@ router.post("/register", async (req, res) => {
       return res.status(400).json({ message: "Full name, gmail and password are required" });
     }
 
+    if (typeof password !== "string" || password.length < 8) {
+      return res.status(400).json({ message: "Password must contain at least 8 characters" });
+    }
+
     if (confirmPassword && password !== confirmPassword) {
       return res.status(400).json({ message: "Password confirmation does not match" });
     }
