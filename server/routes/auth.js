@@ -6,6 +6,7 @@ import User from "../models/User.js";
 const router = express.Router();
 const JWT_SECRET = process.env.JWT_SECRET || "dev_secret_change_in_production";
 
+// Generate an authentication token for the user.
 function signToken(userId) {
   return jwt.sign({ userId: String(userId) }, JWT_SECRET, { expiresIn: "7d" });
 }
