@@ -39,7 +39,7 @@ router.post("/register", async (req, res) => {
     const normalizedEmail = gmail.toLowerCase().trim();
     const existing = await User.findOne({ email: normalizedEmail });
     if (existing) {
-      return res.status(409).json({ message: "Gmail already in use. Please log in." });
+      return res.status(422).json({ message: "Gmail already in use. Please log in." });
     }
 
     const user = await User.create({ name: fullName.trim(), email: normalizedEmail, password });
