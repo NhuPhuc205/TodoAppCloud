@@ -80,4 +80,9 @@ router.post("/login", async (req, res) => {
   }
 });
 
+// GET /api/auth/status
+router.get("/status", (_req, res) => {
+  res.json({ available: true });
+});
+
 export default router;
