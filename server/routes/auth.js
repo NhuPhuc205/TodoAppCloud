@@ -52,7 +52,7 @@ router.post("/register", async (req, res, next) => {
 
     const existing = await User.findOne({ email: canonicalEmail });
     if (existing) {
-      return res.status(409).json({ message: "Email already in use. Please log in." });
+      return res.status(422).json({ message: "Email already in use. Please log in." });
     }
 
     const user = await User.create({
@@ -65,7 +65,7 @@ router.post("/register", async (req, res, next) => {
     return res.status(201).json({ token, user });
   } catch (err) {
     if (err?.code === 11000) {
-      return res.status(409).json({ message: "Email already in use. Please log in." });
+      return res.status(422).json({ message: "Email already in use. Please log in." });
     }
     return next(err);
   }
