@@ -11,7 +11,7 @@ function signToken(user) {
   return jwt.sign(
     { userId: String(user._id), email: user.email },
     getJwtSecret(),
-    { expiresIn: "7d" }
+    { expiresIn: "1d" }
   );
 }
 
