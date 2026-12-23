@@ -42,8 +42,8 @@ router.post("/register", async (req, res, next) => {
       return res.status(400).json({ message: "Please provide a valid email address" });
     }
 
-    if (typeof password !== "string" || password.length < 6) {
-      return res.status(400).json({ message: "Password must be at least 6 characters" });
+    if (typeof password !== "string" || password.length < 8) {
+      return res.status(400).json({ message: "Password must be at least 8 characters" });
     }
 
     if (confirmPassword !== undefined && password !== confirmPassword) {
