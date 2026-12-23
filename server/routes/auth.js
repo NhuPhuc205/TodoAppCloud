@@ -37,8 +37,8 @@ router.post("/register", async (req, res, next) => {
       return res.status(400).json({ message: "Full name, email and password are required" });
     }
 
-    const normalizedEmail = gmail.toLowerCase().trim();
-    if (!isValidEmail(normalizedEmail)) {
+    const canonicalEmail = gmail.toLowerCase().trim();
+    if (!isValidEmail(canonicalEmail)) {
       return res.status(400).json({ message: "Please provide a valid email address" });
     }
 
@@ -50,14 +50,14 @@ router.post("/register", async (req, res, next) => {
       return res.status(400).json({ message: "Password confirmation does not match" });
     }
 
-    const existing = await User.findOne({ email: normalizedEmail });
+    const existing = await User.findOne({ email: canonicalEmail });
     if (existing) {
       return res.status(409).json({ message: "Email already in use. Please log in." });
     }
 
     const user = await User.create({
       name: fullName.trim().slice(0, 120),
-      email: normalizedEmail,
+      email: canonicalEmail,
       password,
     });
     const token = signToken(user);
